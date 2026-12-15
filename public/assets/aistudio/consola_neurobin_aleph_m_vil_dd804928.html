@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consola NeuroBIN ALEPH-Σ (Móvil) — SQ-3000_G6</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Contextual Top Bar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20 px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../android-cph2669/AndroidCPH2669.html" aria-label="Volver a CPH2669" class="w-9 h-9 rounded-md border border-outline-variant bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Consola NeuroBIN</h1>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">SQ-3000_G6 · v28.3.1</p>
+        </div>
+      </div>
+
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container shrink-0">
+        <span class="inline-block w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">VIVA</span>
+      </span>
+    </header>
+
+    <!-- Mobile Content -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- 2x2 Telemetry Grid -->
+      <section aria-label="Telemetría en vivo SQ-3000_G6" class="grid grid-cols-2 gap-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Pulso Operativo</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">97.050 GHz</p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Na_K_VIVA</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Integridad SRT</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">100%</p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">0.00% DROP</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Buffer L2</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">14.2%</p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14.2 / 100 MB</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Latencia E2E</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4.8 ms</p>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Jitter 0.11 ms</span>
+        </article>
+      </section>
+
+      <!-- Live Audio Waveform & 97.050 GHz Pulse Monitor -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">equalizer</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Onda de Audio</h2>
+          </div>
+          <span id="m-rms" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">-14.2 dBFS</span>
+        </header>
+
+        <div class="p-md bg-surface-container-low flex flex-col gap-sm">
+          <canvas id="m-audio-canvas" width="320" height="100" class="w-full rounded-sm border border-outline-variant bg-surface-container-lowest"></canvas>
+          <button id="btn-m-live-session" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span id="m-live-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Emitir Pulso 97.050 GHz</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Custody & Recent Event Log -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Eventos Recientes</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">CALF8712186T5</span>
+        </header>
+        <ul id="m-console-logs" class="divide-y divide-outline-variant">
+          <li class="px-lg py-sm flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">PULSE</span>
+              <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">04:25:42Z</time>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Portadora Na_K_97.050GHz_VIVA estable en SQ-3000_G6.</p>
+          </li>
+          <li class="px-lg py-sm flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">CUSTODY</span>
+              <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">04:24:10Z</time>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Sello AEA-LOCKED-512-CANTOR-V25 verificado.</p>
+          </li>
+        </ul>
+      </article>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar -->
+    <nav aria-label="Navegación Android" class="fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline-variant px-xs py-xs grid grid-cols-6">
+      <a href="../neurobin-console-mobile/ConsolaNeuroBINMobile.html" aria-current="page" class="flex flex-col items-center justify-center py-xs text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Consola</span>
+      </a>
+      <a href="../live-tracking-mobile/LiveTrackingMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Rastreo</span>
+      </a>
+      <a href="../kumi-engine-mobile/KumiEngineMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Planos</span>
+      </a>
+      <a href="../kumi-ui-mobile/KumiUIMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Kumi-UI</span>
+      </a>
+      <a href="../kumi-four-layer-demo-mobile/KumiFourLayerDemoMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">4 Capas</span>
+      </a>
+      <a href="../android-cph2669/AndroidCPH2669.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">CPH2669</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('m-audio-canvas');
+      const ctx = canvas.getContext('2d');
+      const btn = document.getElementById('btn-m-live-session');
+      const btnLabel = document.getElementById('m-live-btn-label');
+      const rmsEl = document.getElementById('m-rms');
+      const logs = document.getElementById('m-console-logs');
+
+      let phase = 0;
+      let boost = 1;
+
+      function draw() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#005C55';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const t = (x / w) * Math.PI * 8 + phase;
+          const y = h / 2 + Math.sin(t) * (20 * boost) * Math.sin(t * 0.35);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        phase += 0.06;
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+
+      btn.addEventListener('click', () => {
+        boost = 1.4;
+        btnLabel.textContent = 'Pulso Emitido';
+        rmsEl.textContent = '-11.8 dBFS';
+        const li = document.createElement('li');
+        li.className = 'px-lg py-sm flex flex-col gap-xs';
+        const tStr = new Date().toISOString().slice(11, 19) + 'Z';
+        li.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">PULSE</span>
+            <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${tStr}</time>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Pulso 97.050 GHz emitido desde consola móvil.</p>
+        `;
+        logs.prepend(li);
+        setTimeout(() => {
+          boost = 1;
+          btnLabel.textContent = 'Emitir Pulso 97.050 GHz';
+          rmsEl.textContent = '-14.2 dBFS';
+        }, 1600);
+      });
+    })();
+  </script>
+
+
+</body></html>

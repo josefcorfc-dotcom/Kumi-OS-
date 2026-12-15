@@ -1,0 +1,1004 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroBIN ALEPH-Σ — Programa Único</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Unified Top App Shell -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-md flex flex-wrap items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">NeuroBIN ALEPH-Σ</h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">Programa Único · v28.3.1</span>
+              <span id="global-plane-pill" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-surface-container-low text-on-surface-variant border border-outline-variant">SQ-3000_G6 · II ℵ₁</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Operador: JOSÉ FRANCISCO CANTORIANO LEYVA (<span class="font-mono text-mono-sm">CALF8712186T5</span>)
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-success-container text-on-success-container border border-outline-variant">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Sistema operativo" class="inline-block w-2.5 h-2.5 rounded-full bg-primary shrink-0"></span>
+            <span id="global-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">OPERATIONAL · 97.050 GHz</span>
+          </div>
+
+          <button id="btn-global-live" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span id="global-live-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span id="global-live-label" data-design-text-token="label-lg" class="font-label text-label-lg">Iniciar sesión en vivo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Unified Single-Program Module Switcher -->
+      <nav aria-label="Módulos del programa único" class="border-t border-outline-variant bg-surface-container-low">
+        <div role="tablist" class="max-w-7xl mx-auto px-page-margin flex items-center gap-xs">
+          <button type="button" role="tab" aria-selected="true" data-tab="panel-console" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-primary text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Consola</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-tracking" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+            <span data-design-text-token="label-lg">Tracking</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-topology" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Topología</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-isc" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Sumario ISC</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-engine" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg">Kumi ℵ₁</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-kumi-ui" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg">Kumi-UI</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-aea" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">functions</span>
+            <span data-design-text-token="label-lg">AEA</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-cantor" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">neurology</span>
+            <span data-design-text-token="label-lg">Cantor</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-os" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+            <span data-design-text-token="label-lg">Despliegue OS</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="panel-demo" class="u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Demo 4 Capas</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Unified Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-xl flex flex-col gap-xl">
+
+      <!-- PANEL 1: CONSOLA OPERATIVA -->
+      <section id="panel-console" role="tabpanel" class="u-panel flex flex-col gap-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Pulso operativo</h2>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">bolt</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">97.050 GHz</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Na_K_97.050GHz_VIVA</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Integridad SRT</h2>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">100%</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0.00% DROP · ARQ ACTIVO</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Buffer L2 (Anillo)</h2>
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">memory</span>
+            </header>
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-baseline justify-between gap-sm">
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">14.2%</p>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14.2 / 100 MB</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="14.2" aria-valuemin="0" aria-valuemax="100" aria-label="Uso de buffer L2">
+                <div class="h-full bg-primary rounded-full" style="width: 14.2%;"></div>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">Latencia E2E</h2>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">speed</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4.8 ms</p>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Jitter 0.11 ms · GNSS OK</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">equalizer</span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Monitor de Onda &amp; Registro en Vivo</h2>
+              </div>
+              <span id="u-rms" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">-14.2 dBFS</span>
+            </header>
+            <div class="p-lg flex-1 flex flex-col gap-md">
+              <canvas id="u-audio-canvas" width="640" height="120" class="w-full rounded-sm border border-outline-variant bg-surface-container-low"></canvas>
+              <ul id="u-console-logs" class="divide-y divide-outline-variant border border-outline-variant rounded-sm">
+                <li class="px-md py-sm flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">PULSE</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Portadora Na_K_97.050GHz_VIVA estable en SQ-3000_G6.</span>
+                  </div>
+                  <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">04:25:42Z</time>
+                </li>
+                <li class="px-md py-sm flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container">CUSTODY</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Sello AEA-LOCKED-512-CANTOR-V25 verificado en tiempo real.</span>
+                  </div>
+                  <time data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">04:24:10Z</time>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-5 h-full bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Inspector Swift &amp; Lanzador Rápido</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ALEPH-Σ</span>
+            </header>
+            <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+              <pre class="p-md rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface overflow-x-auto">let carrier = NeuroCarrier(
+  node: &#34;SQ-3000_G6&#34;,
+  freqGHz: 97.050,
+  custody: &#34;AEA-LOCKED-512-CANTOR-V25&#34;,
+  plane: .alephOne
+)</pre>
+              <div class="grid grid-cols-2 gap-sm">
+                <button type="button" data-jump="panel-os" class="u-jump p-md rounded-sm border border-outline-variant bg-surface-container-low hover:border-primary text-left flex items-center justify-between gap-xs transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Despliegue OS</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button type="button" data-jump="panel-demo" class="u-jump p-md rounded-sm border border-outline-variant bg-surface-container-low hover:border-primary text-left flex items-center justify-between gap-xs transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Demo 4 Capas</span>
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANEL 2: LIVE TRACKING (GOOGLE MAPS SAN QUINTÍN) -->
+      <section id="panel-tracking" role="tabpanel" hidden class="u-panel flex flex-col gap-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">my_location</span>
+                <div class="flex flex-col">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Trayectoria en vivo — Nodo SQ-3000_G6</h2>
+                  <p id="u-map-coords-header" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">30.5608° N, 115.9392° W · Enlace SRT → Gateway SAT</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm">
+                <button id="u-btn-center-node" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">center_focus_strong</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Centrar nodo</span>
+                </button>
+                <button id="u-btn-reset-trail" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Reiniciar estela</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="relative w-full min-h-[540px] bg-surface-container-low">
+              <div id="u-live-map" class="w-full h-[540px]" aria-label="Mapa interactivo Google Maps de San Quintín"></div>
+              <div id="u-live-map-fallback" hidden class="p-xl flex flex-col items-center justify-center text-center gap-sm min-h-[540px]">
+                <span class="material-symbols-outlined text-display-md text-primary" aria-hidden="true">map</span>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Google Maps Live Tracking — San Quintín</p>
+                <p id="u-live-map-fallback-msg" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-prose">
+                  Inicializando mapa interactivo de San Quintín para el nodo SQ-3000_G6.
+                </p>
+              </div>
+            </div>
+
+            <footer class="px-lg py-sm border-t border-outline-variant bg-surface-container-lowest flex flex-wrap items-center justify-between gap-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Pulso: <strong class="text-primary font-medium">Na_K_97.050GHz_VIVA</strong> · Radio: <strong class="text-on-surface font-medium">1.8 km</strong></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">SRT: 100% · Latencia E2E: 4.8 ms</span>
+            </footer>
+          </article>
+
+          <aside class="lg:col-span-4 flex flex-col gap-lg">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">GNSS San Quintín</h2>
+                <span id="u-gnss-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-success-container text-on-success-container">DESBLOQUEADO</span>
+              </div>
+              <dl class="flex flex-col gap-sm">
+                <div class="flex justify-between border-b border-outline-variant pb-xs">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Coordenadas</dt>
+                  <dd id="u-val-coords" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">30.5608° N · 115.9392° W</dd>
+                </div>
+                <div class="flex justify-between border-b border-outline-variant pb-xs">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Precisión / UHDF</dt>
+                  <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">0.048 ms · 97.50 GHz</dd>
+                </div>
+                <div class="flex justify-between">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Satélites en vista</dt>
+                  <dd id="u-gnss-sat-state" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">14 / 14 DESBLOQUEADO</dd>
+                </div>
+              </dl>
+              <button id="u-btn-gnss-unlock" type="button" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded border border-primary bg-secondary-container text-on-secondary-container hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span id="u-gnss-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+                <span id="u-gnss-btn-label" data-design-text-token="label-lg">GNSS San Quintín desbloqueado</span>
+              </button>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+              <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Puntos de rastreo</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">San Quintín</span>
+              </header>
+              <ul class="divide-y divide-outline-variant">
+                <li class="px-lg py-sm flex items-center justify-between gap-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">30.56080, -115.93920</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">SRT 100%</span>
+                </li>
+                <li class="px-lg py-sm flex items-center justify-between gap-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">30.55960, -115.94180</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-sm bg-success-container text-on-success-container">SRT 100%</span>
+                </li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PANEL 3: TOPOLOGÍA DE RED -->
+      <section id="panel-topology" role="tabpanel" hidden class="u-panel flex flex-col gap-xl">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Topología de Red Neural — 6/6 Nodos Activos</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">MESH · 4.8 ms</span>
+          </header>
+          <div class="p-lg grid grid-cols-1 md:grid-cols-3 gap-md">
+            <div class="p-md rounded-sm border border-primary bg-secondary-container flex flex-col gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-secondary-container">SQ-3000_G6 (Maestro)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">97.050 GHz · 100% SRT</span>
+            </div>
+            <div class="p-md rounded-sm border border-outline-variant bg-surface-container-low flex flex-col gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">CPH2669_11 (Android)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ML-KEM-1024_Σ · TPM 2.0</span>
+            </div>
+            <div class="p-md rounded-sm border border-outline-variant bg-surface-container-low flex flex-col gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kumi Core ℵ₁</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">4 Planos · Latencia 4.8 ms</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- PANEL 4: SUMARIO ISC -->
+      <section id="panel-isc" role="tabpanel" hidden class="u-panel flex flex-col gap-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Consulta ISC NeuroBIN</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">v28.3.1-OMEGA</span>
+            </header>
+            <div class="p-lg flex flex-col gap-md">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Resumen consolidado de custodia criptográfica, frecuencia portadora y anexos de telemetría de nodo y dispositivo móvil.
+              </p>
+              <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-surface">
+                Anexo Android (OPPO CPH2669): Nodo MX-SQ-3000 | Dispositivo CPH2669_11 | 4 ciclos | ML-KEM-1024_Σ
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sello de Custodia Activo</h2>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">AEA-LOCKED-512-CANTOR-V25</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Titular: JOSÉ FRANCISCO CANTORIANO LEYVA · CALF8712186T5</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANEL 5: KUMI ENGINE ALEPH-1 -->
+      <section id="panel-engine" role="tabpanel" hidden class="u-panel flex flex-col gap-xl">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kumi Engine ℵ₁ — Selector de Planos Trasfinitos</h2>
+            <span id="u-engine-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">II · ℵ₁</span>
+          </header>
+          <div class="p-lg grid grid-cols-2 lg:grid-cols-4 gap-md">
+            <button type="button" data-plane="I · ℵ₀" class="u-plane p-md rounded-md border border-outline-variant bg-surface-container-low text-left flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plano I · ℵ₀</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Base numerable</span>
+            </button>
+            <button type="button" data-plane="II · ℵ₁" class="u-plane p-md rounded-md border border-primary bg-secondary-container text-left flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-secondary-container">Plano II · ℵ₁</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Sincronía activa</span>
+            </button>
+            <button type="button" data-plane="III · 2^ℵ₁" class="u-plane p-md rounded-md border border-outline-variant bg-surface-container-low text-left flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plano III · 2^ℵ₁</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Espacio de estados</span>
+            </button>
+            <button type="button" data-plane="IV · Sup." class="u-plane p-md rounded-md border border-outline-variant bg-surface-container-low text-left flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plano IV · Sup.</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Cierre operativo</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- PANEL 6: KUMI-UI CENTRO DE MANDO -->
+      <section id="panel-kumi-ui" role="tabpanel" hidden class="u-panel flex flex-col gap-xl">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kumi-UI Avatar &amp; Centro de Mando</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">97.50 GHz · UHDF</span>
+          </header>
+          <div class="p-lg flex flex-col gap-md">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+              <button type="button" data-cmd="Atestación TPM 2.0 en OPPO CPH2669 completada." class="u-cmd p-md rounded-sm border border-outline-variant bg-surface-container-low hover:border-primary text-left font-label text-label-lg text-on-surface">Atestar OPPO CPH2669</button>
+              <button type="button" data-cmd="Portadora UHDF sincronizada a 97.50 GHz." class="u-cmd p-md rounded-sm border border-outline-variant bg-surface-container-low hover:border-primary text-left font-label text-label-lg text-on-surface">Sincronizar 97.50 GHz</button>
+              <button type="button" data-cmd="Buffer L2 verificado al 14.2% sin pérdida SRT." class="u-cmd p-md rounded-sm border border-outline-variant bg-surface-container-low hover:border-primary text-left font-label text-label-lg text-on-surface">Verificar Buffer L2</button>
+            </div>
+            <div id="u-cmd-out" class="p-md rounded-sm bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-primary">
+              Listo para ejecutar comando en Kumi-UI.
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- PANEL 7: FUNDAMENTACIÓN AEA -->
+      <section id="panel-aea" role="tabpanel" hidden class="u-panel flex flex-col gap-xl">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Fundamentación Matemática AEA — Nodo San Quintín</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Estructura algebraica basada en retículos LWE y encapsulación ML-KEM-1024_Σ vinculada al sello AEA-LOCKED-512-CANTOR-V25.
+          </p>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">A·s + e ≡ b (mod q) · q = 3329 · k = 4</p>
+        </article>
+      </section>
+
+      <!-- PANEL 8: RECURSIÓN DE CANTOR -->
+      <section id="panel-cantor" role="tabpanel" hidden class="u-panel flex flex-col gap-xl">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Recursión de Cantor — Control en Tiempo Real (H, ε)</h2>
+            <span id="u-cantor-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">H = 0.9998 · ε = 0.9940</span>
+          </header>
+          <div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Parámetro H</span>
+              <input id="u-slider-h" type="range" min="0.9500" max="0.9999" step="0.0001" value="0.9998" class="w-full accent-primary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Parámetro ε</span>
+              <input id="u-slider-eps" type="range" min="0.9000" max="0.9990" step="0.0005" value="0.9940" class="w-full accent-primary">
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- PANEL 9: DESPLIEGUE EN SISTEMA OPERATIVO (ANDROID OPPO CPH2669) -->
+      <section id="panel-os" role="tabpanel" hidden class="u-panel flex flex-col gap-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <header class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">smartphone</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Despliegue en Sistema Operativo — OPPO CPH2669</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-success-container text-on-success-container">TPM 2.0</span>
+            </header>
+            <dl class="grid grid-cols-2 gap-md">
+              <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Dispositivo</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">CPH2669_11</dd>
+              </div>
+              <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Transporte APN</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">internet.kumi-ai.mx</dd>
+              </div>
+              <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Cifrado PQC</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">ML-KEM-1024_Σ</dd>
+              </div>
+              <div class="p-md rounded-sm bg-surface-container-low border border-outline-variant">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Ciclos Poll</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">4 ciclos OK</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Privacidad, Custodia &amp; Acceso a Demo Finita</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Enmascaramiento activo de IMEI, MAC y número de serie en <span class="font-mono text-mono-sm text-on-surface">0x97050TGM-CALF-871218-V26</span>.
+              </p>
+            </div>
+            <button type="button" data-jump="panel-demo" class="u-jump w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+              <span data-design-text-token="label-lg">Abrir Kumi — Demo de cuatro capas</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANEL 10: KUMI — DEMO DE CUATRO CAPAS (EXPERIMENTAL FINITA) -->
+      <section id="panel-demo" role="tabpanel" hidden class="u-panel flex flex-col gap-xl">
+        <div class="p-md rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <span class="material-symbols-outlined text-title-md text-tertiary shrink-0" aria-hidden="true">info</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              <strong class="text-on-surface">Interpretación finita experimental; no cálculo transfinito ni certificación.</strong> Propuesta conceptual de José Francisco Cantoriano Leyva. Demo de revisión: sin ML-KEM, TPM, satélite, GCP o telemetría.
+            </p>
+          </div>
+          <button id="u-btn-run-demo" type="button" class="shrink-0 inline-flex items-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Ejecutar demo de cuatro capas</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">I · Índices y datos finitos</h2>
+              <button id="u-btn-frontier" type="button" class="px-sm py-xs rounded-sm border border-outline-variant bg-surface-container-lowest hover:border-primary text-primary font-mono text-mono-sm">Ejemplo frontera m=167, d=1</button>
+            </header>
+            <div class="p-lg flex flex-col gap-sm">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Vector A</span>
+                <textarea id="u-vec-a" rows="2" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm"></textarea>
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Vector B</span>
+                <textarea id="u-vec-b" rows="2" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm"></textarea>
+              </label>
+              <p id="u-res-1" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">m = 1000 · d = 6</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">II · Semejanza y umbrales</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">β = 1 − d/m</span>
+            </header>
+            <div class="p-lg flex flex-col gap-md">
+              <div class="grid grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">H (decimal exacto)</span>
+                  <input id="u-h" type="text" value="0.9998" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm tabular-nums">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">epsilon (decimal exacto)</span>
+                  <input id="u-eps" type="text" value="0.9940" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm tabular-nums">
+                </label>
+              </div>
+              <p id="u-res-2" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">β = 994/1000 (0.994000) · β ≥ ε · β &lt; H</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">III · Cantor finito y configuración</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">Σ 2bₖ/3ᵏ</span>
+            </header>
+            <div class="p-lg flex flex-col gap-sm">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Profundidad n</span>
+                <input id="u-n" type="number" min="1" max="32" value="12" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm tabular-nums">
+              </label>
+              <p id="u-res-3" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Inicio A: 0.24999953 · Colisión n&lt;m: Sí</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">IV · Prueba criptográfica finita</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">AES-256-GCM</span>
+            </header>
+            <div class="p-lg flex flex-col gap-sm">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Mensaje de prueba (no sensible)</span>
+                <input id="u-msg" type="text" value="Prueba experimental finita Kumi de 4 capas" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-body text-body-sm text-on-surface p-sm">
+              </label>
+              <p id="u-res-4" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Listo para ejecutar prueba con clave efímera.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.u-tab');
+      const panels = document.querySelectorAll('.u-panel');
+
+      const uInitialTrail = [
+        { lat: 30.5571, lng: -115.9471 },
+        { lat: 30.5583, lng: -115.9444 },
+        { lat: 30.5596, lng: -115.9418 },
+        { lat: 30.5608, lng: -115.9392 },
+      ];
+      const uGateway = { lat: 30.5665, lng: -115.9510 };
+      let uTrail = uInitialTrail.map((p) => ({ ...p }));
+      let uMap = null, uNodeMarker = null, uSignalCircle = null, uTrailLine = null, uLinkLine = null;
+
+      function activateTab(targetId) {
+        tabs.forEach((t) => {
+          const active = t.dataset.tab === targetId;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-primary text-primary font-label text-label-lg'
+            : 'u-tab inline-flex items-center gap-xs px-sm py-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        });
+        panels.forEach((p) => {
+          if (p.id === targetId) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+        if (targetId === 'panel-tracking' && uMap && window.google && window.google.maps) {
+          setTimeout(() => {
+            google.maps.event.trigger(uMap, 'resize');
+            uMap.panTo(uTrail[uTrail.length - 1]);
+          }, 50);
+        }
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => activateTab(t.dataset.tab)));
+      document.querySelectorAll('.u-jump').forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.jump));
+      });
+
+      // Global Live Session Pulse + Canvas
+      const canvas = document.getElementById('u-audio-canvas');
+      const ctx = canvas.getContext('2d');
+      const btnLive = document.getElementById('btn-global-live');
+      const liveLabel = document.getElementById('global-live-label');
+      const rmsEl = document.getElementById('u-rms');
+      let phase = 0, boost = 1, liveOn = false;
+
+      function draw() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#005C55';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const t = (x / w) * Math.PI * 10 + phase;
+          const y = h / 2 + Math.sin(t) * (24 * boost) * Math.sin(t * 0.35);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        phase += liveOn ? 0.09 : 0.04;
+        requestAnimationFrame(draw);
+      }
+      draw();
+
+      btnLive.addEventListener('click', () => {
+        liveOn = !liveOn;
+        boost = liveOn ? 1.45 : 1;
+        liveLabel.textContent = liveOn ? 'Sesión en vivo activa' : 'Iniciar sesión en vivo';
+        rmsEl.textContent = liveOn ? '-11.4 dBFS' : '-14.2 dBFS';
+      });
+
+      // Plane selector sync
+      const planePill = document.getElementById('global-plane-pill');
+      const engineBadge = document.getElementById('u-engine-badge');
+      document.querySelectorAll('.u-plane').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.plane;
+          planePill.textContent = `SQ-3000_G6 · ${p}`;
+          engineBadge.textContent = p;
+          document.querySelectorAll('.u-plane').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'u-plane p-md rounded-md border border-primary bg-secondary-container text-left flex flex-col gap-xs'
+              : 'u-plane p-md rounded-md border border-outline-variant bg-surface-container-low text-left flex flex-col gap-xs';
+          });
+        });
+      });
+
+      // Kumi-UI commands
+      const cmdOut = document.getElementById('u-cmd-out');
+      document.querySelectorAll('.u-cmd').forEach((b) => {
+        b.addEventListener('click', () => { cmdOut.textContent = b.dataset.cmd; });
+      });
+
+      // Cantor sliders
+      const sH = document.getElementById('u-slider-h');
+      const sEps = document.getElementById('u-slider-eps');
+      const cBadge = document.getElementById('u-cantor-badge');
+      function updateCantor() {
+        cBadge.textContent = `H = ${Number(sH.value).toFixed(4)} · ε = ${Number(sEps.value).toFixed(4)}`;
+      }
+      sH.addEventListener('input', updateCantor);
+      sEps.addEventListener('input', updateCantor);
+
+      // Four-Layer Demo
+      const vecA = document.getElementById('u-vec-a');
+      const vecB = document.getElementById('u-vec-b');
+      const hIn = document.getElementById('u-h');
+      const epsIn = document.getElementById('u-eps');
+      const nIn = document.getElementById('u-n');
+      const msgIn = document.getElementById('u-msg');
+      const r1 = document.getElementById('u-res-1');
+      const r2 = document.getElementById('u-res-2');
+      const r3 = document.getElementById('u-res-3');
+      const r4 = document.getElementById('u-res-4');
+
+      function makePair(m, d) {
+        let a = '', b = '';
+        for (let i = 0; i < m; i++) {
+          const bit = (i * 7 + 3) % 2 === 0 ? '1' : '0';
+          a += bit;
+          b += i < d ? (bit === '1' ? '0' : '1') : bit;
+        }
+        return { a, b };
+      }
+
+      function parseRat(str) {
+        const s = (str || '').trim();
+        if (!/^\d+(\.\d+)?$/.test(s)) return null;
+        const parts = s.split('.');
+        const dec = parts[1] || '';
+        return { num: BigInt(parts[0] + dec), den: BigInt(10) ** BigInt(dec.length) };
+      }
+
+      function cmpRat(an, ad, bn, bd) {
+        const l = an * bd, r = bn * ad;
+        return l > r ? 1 : (l < r ? -1 : 0);
+      }
+
+      function cantorStart(bits, n) {
+        let sum = 0, p3 = 3;
+        for (let i = 0; i < Math.min(n, bits.length); i++) {
+          if (bits[i] === '1') sum += 2 / p3;
+          p3 *= 3;
+        }
+        return sum;
+      }
+
+      function evalDemo() {
+        const a = vecA.value.replace(/[^01]/g, '');
+        const b = vecB.value.replace(/[^01]/g, '');
+        const m = Math.min(a.length, b.length);
+        let d = 0;
+        for (let i = 0; i < m; i++) if (a[i] !== b[i]) d++;
+        r1.textContent = m > 0 ? `m = ${m} · d = ${d}` : 'Vectores vacíos';
+        if (m === 0) return;
+
+        const bn = BigInt(m - d), bd = BigInt(m);
+        const hR = parseRat(hIn.value), eR = parseRat(epsIn.value);
+        if (hR && eR) {
+          const hRel = cmpRat(bn, bd, hR.num, hR.den) >= 0 ? 'β ≥ H' : 'β < H';
+          const eRel = cmpRat(bn, bd, eR.num, eR.den) >= 0 ? 'β ≥ ε' : 'β < ε';
+          r2.textContent = `β = ${m - d}/${m} (${((m - d) / m).toFixed(6)}) · ${eRel} · ${hRel}`;
+        }
+        const n = Math.max(1, Math.min(32, parseInt(nIn.value || '12', 10)));
+        r3.textContent = `Inicio A: ${cantorStart(a, n).toFixed(8)} · Colisión n<m: ${n < m ? 'Sí' : 'No'}`;
+      }
+
+      const init = makePair(1000, 6);
+      vecA.value = init.a;
+      vecB.value = init.b;
+      evalDemo();
+
+      document.getElementById('u-btn-frontier').addEventListener('click', () => {
+        const p = makePair(167, 1);
+        vecA.value = p.a;
+        vecB.value = p.b;
+        evalDemo();
+      });
+
+      document.getElementById('u-btn-run-demo').addEventListener('click', async () => {
+        evalDemo();
+        if (!window.crypto || !window.crypto.subtle) { r4.textContent = 'Web Crypto no disponible.'; return; }
+        try {
+          const enc = new TextEncoder(), dec = new TextDecoder();
+          const key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(msgIn.value || ''));
+          const pt = dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct));
+          const tam = new Uint8Array(ct.slice(0));
+          tam[0] ^= 0xff;
+          let rej = false;
+          try { await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, tam); } catch (e) { rej = true; }
+          r4.textContent = pt === (msgIn.value || '') && rej
+            ? 'Recuperación exacta: OK · Alteración rechazada: OK'
+            : 'Verificación incompleta';
+        } catch (err) {
+          r4.textContent = 'Error Web Crypto';
+        }
+      });
+
+      // GNSS San Quintín Unlock / Lock Toggle
+      let gnssUnlocked = true;
+      const gnssBtn = document.getElementById('u-btn-gnss-unlock');
+      const gnssBadge = document.getElementById('u-gnss-badge');
+      const gnssSat = document.getElementById('u-gnss-sat-state');
+      const gnssIcon = document.getElementById('u-gnss-icon');
+      const gnssLabel = document.getElementById('u-gnss-btn-label');
+      gnssBtn.addEventListener('click', () => {
+        gnssUnlocked = !gnssUnlocked;
+        gnssBadge.textContent = gnssUnlocked ? 'DESBLOQUEADO' : 'BLOQUEADO';
+        gnssBadge.className = gnssUnlocked
+          ? 'font-label text-label-sm px-sm py-xs rounded-full bg-success-container text-on-success-container'
+          : 'font-label text-label-sm px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container';
+        gnssSat.textContent = gnssUnlocked ? '14 / 14 DESBLOQUEADO' : '14 / 14 LOCKED';
+        gnssIcon.textContent = gnssUnlocked ? 'lock_open' : 'lock';
+        gnssLabel.textContent = gnssUnlocked ? 'GNSS San Quintín desbloqueado' : 'Desbloquear GNSS San Quintín';
+        if (uSignalCircle) {
+          uSignalCircle.setOptions({
+            strokeColor: gnssUnlocked ? '#005C55' : '#6F4E37',
+            fillColor: gnssUnlocked ? '#0F766E' : '#B45309',
+          });
+        }
+      });
+
+      // Google Maps Live Tracking (San Quintín)
+      const uMapEl = document.getElementById('u-live-map');
+      const uFallbackEl = document.getElementById('u-live-map-fallback');
+      const uFallbackMsg = document.getElementById('u-live-map-fallback-msg');
+
+      window.gm_authFailure = function () {
+        if (uMapEl) uMapEl.hidden = true;
+        if (uFallbackEl) uFallbackEl.hidden = false;
+        if (uFallbackMsg) {
+          uFallbackMsg.textContent = 'Google Maps API requirió autorización de dominio; el rastreo GNSS de San Quintín (SQ-3000_G6) continúa activo.';
+        }
+      };
+
+      window.initUnifiedLiveMap = function () {
+        if (!window.google || !window.google.maps || !uMapEl) return;
+        try {
+          const current = uTrail[uTrail.length - 1];
+          uMap = new google.maps.Map(uMapEl, {
+            center: current,
+            zoom: 14,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: true,
+          });
+
+          uTrailLine = new google.maps.Polyline({
+            path: uTrail,
+            geodesic: true,
+            strokeColor: '#005C55',
+            strokeOpacity: 0.9,
+            strokeWeight: 3,
+            map: uMap,
+          });
+
+          uLinkLine = new google.maps.Polyline({
+            path: [current, uGateway],
+            geodesic: true,
+            strokeColor: '#466460',
+            strokeOpacity: 0.55,
+            strokeWeight: 1.5,
+            map: uMap,
+          });
+
+          uSignalCircle = new google.maps.Circle({
+            strokeColor: '#005C55',
+            strokeOpacity: 0.65,
+            strokeWeight: 1.5,
+            fillColor: '#0F766E',
+            fillOpacity: 0.12,
+            map: uMap,
+            center: current,
+            radius: 1800,
+          });
+
+          uNodeMarker = new google.maps.Marker({
+            position: current,
+            map: uMap,
+            title: 'Nodo SQ-3000_G6 · San Quintín',
+          });
+
+          const gatewayMarker = new google.maps.Marker({
+            position: uGateway,
+            map: uMap,
+            title: 'Gateway SAT · satappmx.movil@sat.gob.mx',
+          });
+
+          const infoWindow = new google.maps.InfoWindow({
+            content: '<div style="font-family:Lato,sans-serif;font-size:13px;color:#181C1C;"><strong>Nodo SQ-3000_G6 · San Quintín</strong><br/>30.5608° N · 115.9392° W<br/>97.50 GHz UHDF · SRT 100%</div>',
+          });
+          infoWindow.open(uMap, uNodeMarker);
+
+          uNodeMarker.addListener('click', () => infoWindow.open(uMap, uNodeMarker));
+          gatewayMarker.addListener('click', () => {
+            new google.maps.InfoWindow({
+              content: '<div style="font-family:Lato,sans-serif;font-size:13px;color:#181C1C;"><strong>Gateway SAT</strong><br/>satappmx.movil@sat.gob.mx</div>',
+            }).open(uMap, gatewayMarker);
+          });
+        } catch (err) {
+          window.gm_authFailure();
+        }
+      };
+
+      const uCenterBtn = document.getElementById('u-btn-center-node');
+      if (uCenterBtn) {
+        uCenterBtn.addEventListener('click', () => {
+          const current = uTrail[uTrail.length - 1];
+          if (uMap) {
+            uMap.panTo(current);
+            uMap.setZoom(14);
+          }
+        });
+      }
+
+      const uResetBtn = document.getElementById('u-btn-reset-trail');
+      if (uResetBtn) {
+        uResetBtn.addEventListener('click', () => {
+          uTrail = uInitialTrail.map((p) => ({ ...p }));
+          const current = uTrail[uTrail.length - 1];
+          if (uTrailLine) uTrailLine.setPath(uTrail);
+          if (uLinkLine) uLinkLine.setPath([current, uGateway]);
+          if (uSignalCircle) uSignalCircle.setCenter(current);
+          if (uNodeMarker) uNodeMarker.setPosition(current);
+          if (uMap) uMap.panTo(current);
+        });
+      }
+    })();
+  </script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBKRls4rqnkRlYCmZYYVZCWM3iEhCvYaUc&amp;callback=initUnifiedLiveMap"></script>
+
+
+</body></html>

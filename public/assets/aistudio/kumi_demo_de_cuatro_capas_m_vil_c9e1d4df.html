@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumi — Demo de cuatro capas (Móvil)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6F8F2',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#552007',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+        'success': '#005C55',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F8F2',
+        'on-success-container': '#003733',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-dim': '#D7DBD9',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'surface-container-highest': '#E0E3E1',
+        'on-surface': '#181C1C',
+        'surface-variant': '#D9E5E2',
+        'on-surface-variant': '#3E4947',
+        'outline': '#56615F',
+        'outline-variant': '#BDC9C6',
+        'inverse-surface': '#2D3130',
+        'inverse-on-surface': '#EEF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Contextual Top Bar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20 px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <a href="../android-cph2669/AndroidCPH2669.html" aria-label="Volver a CPH2669" class="w-9 h-9 rounded-md border border-outline-variant bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kumi — 4 Capas</h1>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Demo finita experimental</p>
+        </div>
+      </div>
+
+      <span data-design-text-token="label-sm" class="font-label text-label-sm px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container shrink-0">Revisión</span>
+    </header>
+
+    <!-- Mobile Content -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg">
+
+      <!-- Scope Banner -->
+      <section aria-label="Alcance de revisión" class="p-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+          Interpretación finita experimental; no cálculo transfinito ni certificación.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Propuesta conceptual de José Francisco Cantoriano Leyva. Sin ML-KEM, TPM, satélite, GCP o telemetría.
+        </p>
+      </section>
+
+      <!-- Capa I -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">I · Índices y datos finitos</h2>
+          <button id="m-btn-frontier" type="button" class="px-sm py-xs rounded-sm border border-outline-variant bg-surface-container-lowest text-primary font-mono text-mono-sm">
+            m=167, d=1
+          </button>
+        </header>
+        <div class="p-lg flex flex-col gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Vector A</span>
+            <textarea id="m-vec-a" rows="2" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm"></textarea>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Vector B</span>
+            <textarea id="m-vec-b" rows="2" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm"></textarea>
+          </label>
+          <p id="m-res-1" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">m = 1000 · d = 6</p>
+        </div>
+      </article>
+
+      <!-- Capa II -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">II · Semejanza y umbrales</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">β = 1 − d/m</span>
+        </header>
+        <div class="p-lg flex flex-col gap-sm">
+          <div class="grid grid-cols-2 gap-sm">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">H (exacto)</span>
+              <input id="m-h" type="text" value="0.9998" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">epsilon (exacto)</span>
+              <input id="m-eps" type="text" value="0.9940" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm tabular-nums">
+            </label>
+          </div>
+          <p id="m-res-2" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">β = 994/1000 (0.994000) · β ≥ ε · β &lt; H</p>
+        </div>
+      </article>
+
+      <!-- Capa III -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">III · Cantor finito</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">Σ 2bₖ/3ᵏ</span>
+        </header>
+        <div class="p-lg flex flex-col gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Profundidad n</span>
+            <input id="m-n" type="number" min="1" max="32" value="12" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface p-sm tabular-nums">
+          </label>
+          <p id="m-res-3" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Inicio A: 0.00000000 · Colisión n&lt;m: Sí</p>
+        </div>
+      </article>
+
+      <!-- Capa IV -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+        <header class="px-lg py-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">IV · Prueba AES-256-GCM</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Web Crypto</span>
+        </header>
+        <div class="p-lg flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Mensaje de prueba (no sensible)</span>
+            <input id="m-msg" type="text" value="Prueba experimental finita Kumi" class="w-full rounded-sm border border-outline-variant bg-surface-container-low font-body text-body-sm text-on-surface p-sm">
+          </label>
+          <p id="m-res-4" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">Listo para ejecutar prueba efímera.</p>
+          <button id="m-btn-run" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ejecutar demo de cuatro capas</span>
+          </button>
+        </div>
+      </article>
+
+      <footer class="pb-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Apoyo de redacción y revisión: Academia Co-scientist Beta. Sin representación institucional ni aprobación regulatoria.
+        </p>
+      </footer>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar -->
+    <nav aria-label="Navegación Android" class="fixed bottom-0 inset-x-0 z-20 bg-surface-container-lowest border-t border-outline-variant px-xs py-xs grid grid-cols-6">
+      <a href="../neurobin-console-mobile/ConsolaNeuroBINMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Consola</span>
+      </a>
+      <a href="../live-tracking-mobile/LiveTrackingMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">satellite_alt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Rastreo</span>
+      </a>
+      <a href="../kumi-engine-mobile/KumiEngineMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Planos</span>
+      </a>
+      <a href="../kumi-ui-mobile/KumiUIMobile.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Kumi-UI</span>
+      </a>
+      <a href="../kumi-four-layer-demo-mobile/KumiFourLayerDemoMobile.html" aria-current="page" class="flex flex-col items-center justify-center py-xs text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">4 Capas</span>
+      </a>
+      <a href="../android-cph2669/AndroidCPH2669.html" class="flex flex-col items-center justify-center py-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">CPH2669</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const vecAEl = document.getElementById('m-vec-a');
+      const vecBEl = document.getElementById('m-vec-b');
+      const hEl = document.getElementById('m-h');
+      const epsEl = document.getElementById('m-eps');
+      const nEl = document.getElementById('m-n');
+      const msgEl = document.getElementById('m-msg');
+      const res1 = document.getElementById('m-res-1');
+      const res2 = document.getElementById('m-res-2');
+      const res3 = document.getElementById('m-res-3');
+      const res4 = document.getElementById('m-res-4');
+
+      function makePair(m, d) {
+        let a = '', b = '';
+        for (let i = 0; i < m; i++) {
+          const bit = (i * 7 + 3) % 2 === 0 ? '1' : '0';
+          a += bit;
+          b += i < d ? (bit === '1' ? '0' : '1') : bit;
+        }
+        return { a, b };
+      }
+
+      function parseRat(str) {
+        const clean = str.trim();
+        if (!/^\d+(\.\d+)?$/.test(clean)) return null;
+        const p = clean.split('.');
+        const frac = p[1] || '';
+        return { num: BigInt(p[0] + frac), den: 10n ** BigInt(frac.length) };
+      }
+
+      function cmpRat(n1, d1, n2, d2) {
+        const l = n1 * d2, r = n2 * d1;
+        return l > r ? 1 : l < r ? -1 : 0;
+      }
+
+      function cantorStart(bits, n) {
+        let sum = 0, p3 = 3;
+        const lim = Math.min(bits.length, n);
+        for (let k = 0; k < lim; k++) {
+          sum += (2 * (bits[k] === '1' ? 1 : 0)) / p3;
+          p3 *= 3;
+        }
+        return sum;
+      }
+
+      function evaluate() {
+        const a = vecAEl.value.replace(/[^01]/g, '');
+        const b = vecBEl.value.replace(/[^01]/g, '');
+        const m = Math.min(a.length, b.length);
+        let d = 0;
+        for (let i = 0; i < m; i++) if (a[i] !== b[i]) d++;
+        res1.textContent = m > 0 ? `m = ${m} · d = ${d}` : 'Vectores vacíos';
+        if (m === 0) return;
+
+        const bn = BigInt(m - d), bd = BigInt(m);
+        const hR = parseRat(hEl.value), eR = parseRat(epsEl.value);
+        if (hR && eR) {
+          const hRel = cmpRat(bn, bd, hR.num, hR.den) >= 0 ? 'β ≥ H' : 'β < H';
+          const eRel = cmpRat(bn, bd, eR.num, eR.den) >= 0 ? 'β ≥ ε' : 'β < ε';
+          res2.textContent = `β = ${m - d}/${m} (${((m - d) / m).toFixed(6)}) · ${eRel} · ${hRel}`;
+        }
+
+        const n = Math.max(1, Math.min(32, parseInt(nEl.value || '12', 10)));
+        res3.textContent = `Inicio A: ${cantorStart(a, n).toFixed(8)} · Colisión n<m: ${n < m ? 'Sí' : 'No'}`;
+      }
+
+      const init = makePair(1000, 6);
+      vecAEl.value = init.a;
+      vecBEl.value = init.b;
+      evaluate();
+
+      document.getElementById('m-btn-frontier').addEventListener('click', () => {
+        const p = makePair(167, 1);
+        vecAEl.value = p.a;
+        vecBEl.value = p.b;
+        evaluate();
+      });
+
+      document.getElementById('m-btn-run').addEventListener('click', async () => {
+        evaluate();
+        if (!window.crypto || !window.crypto.subtle) {
+          res4.textContent = 'Web Crypto no disponible.';
+          return;
+        }
+        try {
+          const enc = new TextEncoder(), dec = new TextDecoder();
+          const key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(msgEl.value || ''));
+          const pt = dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct));
+          const tam = new Uint8Array(ct.slice(0));
+          tam[0] ^= 0xff;
+          let rej = false;
+          try { await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, tam); } catch (e) { rej = true; }
+          res4.textContent = pt === (msgEl.value || '') && rej
+            ? 'Recuperación: OK · Alteración rechazada: OK'
+            : 'Verificación incompleta';
+        } catch (err) {
+          res4.textContent = 'Error Web Crypto';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
